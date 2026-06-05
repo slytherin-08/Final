@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to the Big Day! ✨</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Starry background (rendered dynamically via JS for movement, styled by CSS) -->
+    <div id="stars-container"></div>
+    <div id="glow-container"></div>
+
+    <!-- Countdown Screen -->
+    <section id="countdown-screen" class="active">
+        <div class="glass-card countdown-card">
+            <h2 class="subtitle">The countdown is on...</h2>
+            <h1 class="main-title">A Special Moment Awaits</h1>
+            
+            <div class="timer-container">
+                <div class="time-box">
+                    <span id="days" class="time-num">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-box">
+                    <span id="hours" class="time-num">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-box">
+                    <span id="minutes" class="time-num">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-box">
+                    <span id="seconds" class="time-num">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Enter Button (Fades in when timer completes) -->
+            <div class="button-wrapper">
+                <button id="enter-btn" class="glow-btn hidden" disabled>
+                    <span>Enter Celebration</span>
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+
+            <!-- Debug bypass button (subtle, in bottom right, for testing/reviewing) -->
+            <button id="debug-skip-btn" class="debug-btn">Bypass Timer (For Testing)</button>
+        </div>
+    </section>
+
+    <!-- Celebration Screen -->
+    <section id="celebration-screen" class="hidden">
+        <!-- Confetti & Sparks Canvas -->
+        <canvas id="glitter-canvas"></canvas>
+
+        <!-- Phase 1: Cake & Message -->
+        <div id="celebration-phase-1" class="phase-container">
+            <div class="interactive-zone single-column-layout">
+                <div class="wishes-card glass-card">
+                    <h2 class="fancy-title">Happy Birthday! 🎉</h2>
+                    <p class="wishes-text">May your day be filled with love, laughter, and endless magic. Click the candles to blow them out and make a wish!</p>
+                </div>
+
+                <!-- Interactive Birthday Cake -->
+                <div class="cake-container">
+                    <div class="cake">
+                        <!-- Top Candle Layer -->
+                        <div class="candles-container">
+                            <div class="candle" data-id="1">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                            </div>
+                            <div class="candle" data-id="2">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                            </div>
+                            <div class="candle" data-id="3">
+                                <div class="flame"></div>
+                                <div class="wick"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cake Layers -->
+                        <div class="cake-tier tier-top">
+                            <div class="frosting-drips"></div>
+                            <div class="sprinkles"></div>
+                        </div>
+                        <div class="cake-tier tier-middle">
+                            <div class="frosting-drips"></div>
+                            <div class="sprinkles"></div>
+                        </div>
+                        <div class="cake-tier tier-bottom">
+                            <div class="frosting-drips"></div>
+                            <div class="sprinkles"></div>
+                        </div>
+                        
+                        <!-- Stand -->
+                        <div class="cake-stand"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Click here to continue button (in bottom right) -->
+            <button id="continue-btn" class="glow-btn continue-btn">
+                <span>Click here to continue</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- Phase 2: Photo initially, then Envelope/Stamp appears -->
+        <div id="celebration-phase-2" class="phase-container hidden">
+            <div class="photo-only-wrapper" id="photo-wrapper">
+                <img src="Photo1.png" alt="Birthday Special" id="birthday-photo-only">
+            </div>
+            
+            <!-- Envelope and Wax Stamp (Fades in over photo after a few seconds) -->
+            <div id="envelope-container" class="hidden-envelope">
+                <div class="envelope">
+                    <div class="wax-stamp-wrapper">
+                        <div id="wax-stamp" class="wax-stamp">
+                            <span class="heart-symbol">❤</span>
+                        </div>
+                        <div class="stamp-hint">Open Letter</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: The Letter & Final Wish -->
+        <div id="celebration-phase-3" class="phase-container hidden">
+            <div class="letter-paper-wrapper">
+                <div class="letter-paper">
+                    <div class="letter-header">
+                        <span class="letter-date">06.06.2026</span>
+                    </div>
+                    <div class="letter-content">
+                        <p>Happy Birthday my love,</p>
+                        
+                        <p>Today is about celebrating you...the beautiful person you are, the happiness you bring into the lives of those around you, the countless little ways you make my world brighter every day.</p>
+                        
+                        <p>But before anything else, I want to say something that has been on my heart.</p>
+                        
+                        <p>I know I have caused you a huge pain. I know that some of my words, actions and mistakes have hurt someone who never deserved to be hurt by me. Neither can I change what has already happened nor do I expect a simple "sorry" to erase the sadness I caused. Still, from the deepest part of my heart, I am truly sorry.</p>
+                        
+                        <p>You have given me your love, trust, care and patience. There were moments when I failed to give you the same understanding that you deserved. For that, I carry genuine regret. If I could take away the hurt I caused, I would do it without hesitation.</p>
+                        
+                        <p>Thank you for staying in my life, for the memories we've created, for every smile, every conversation, every moment of support and even for the lessons that helped me become a better person. You mean more to me than I can properly express with words.</p>
+                        
+                        <p>On your birthday, I don't just wish for your happiness today...I wish for your happiness every day. I hope this year brings you success, peace, good health, unforgettable memories and all the beautiful things you've been working so hard for.</p>
+                        
+                        <p>No matter what happens, I want you to know that you are deeply loved, deeply appreciated, and incredibly special to me. You'll always be my cutu Rapunzel, and I love you so much☺️.</p>
+                        
+                        <p>Happy Birthday to the most amazing girl in my world.</p>
+                        
+                        <div class="letter-signature">
+                            <p>With all my love,</p>
+                            <p class="sig-name">Posagajor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last Birthday Wish (revealed after reading or scrolling) -->
+            <div id="final-wish" class="final-wish-card glass-card hidden">
+                <h2 class="fancy-title">My Last Wish for You 🌸✨</h2>
+                <p class="wishes-text">May this special year bring you everything your heart desires and more. I hope to see you smile like this forever and ever. Happy Birthday! 💖🎂</p>
+            </div>
+        </div>
+
+        <!-- Floating Elements Container -->
+        <div id="balloon-container"></div>
+
+        <!-- UI Controls Overlay -->
+        <div class="controls-overlay">
+            <button id="music-btn" class="control-icon-btn" title="Toggle Music">
+                <!-- Speaker Icon -->
+                <svg id="music-on-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <svg id="music-off-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            </button>
+            <button id="reset-btn" class="control-icon-btn" title="Restart Experience">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Audio Element (Happy Birthday Instrumental Music) -->
+    <!-- Using a public, high-quality, royalty-free audio file from archive.org -->
+    <audio id="birthday-music" loop>
+        <source src="videoplayback.m4a" type="audio/mp4">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
